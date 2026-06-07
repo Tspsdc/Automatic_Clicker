@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/float_window_root"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
@@ -16,7 +17,7 @@
         android:src="@drawable/ic_record"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/btn_record"
-        android:tint="@color/primary" />
+        app:tint="@color/primary" />
 
     <ImageButton
         android:id="@+id/btn_play"
@@ -25,7 +26,7 @@
         android:src="@drawable/ic_play"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/btn_play"
-        android:tint="@color/primary" />
+        app:tint="@color/primary" />
 
     <ImageButton
         android:id="@+id/btn_stop"
@@ -34,7 +35,7 @@
         android:src="@drawable/ic_stop"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/btn_stop"
-        android:tint="@color/secondary" />
+        app:tint="@color/secondary" />
 
     <ImageButton
         android:id="@+id/btn_settings"
@@ -43,6 +44,6 @@
         android:src="@drawable/ic_settings"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/btn_settings"
-        android:tint="@color/secondary" />
+        app:tint="@color/secondary" />
 
 </LinearLayout>

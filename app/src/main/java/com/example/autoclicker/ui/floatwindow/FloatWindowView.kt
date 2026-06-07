@@ -20,6 +20,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.autoclicker.R
+import com.example.autoclicker.data.repository.ScriptRepository
 import com.example.autoclicker.model.Script
 import com.example.autoclicker.util.AppLogger
 import com.example.autoclicker.util.HumanEmulator
@@ -303,8 +304,14 @@ class FloatWindowView(
         // 按钮
         view.findViewById<Button>(R.id.btn_cancel).setOnClickListener { popup.dismiss() }
         view.findViewById<Button>(R.id.btn_start).setOnClickListener {
-            val loops = if (isInfiniteLoop) 0 else (etLoop.text.toString().toIntOrNull() ?: 1)
-            val interval = etInterval.text.toString().toLongOrNull() ?: 1000L
+            val loops = if (isInfiniteLoop) {
+                0
+            } else {
+                (etLoop.text.toString().toIntOrNull() ?: 1)
+                    .coerceIn(1, ScriptRepository.MAX_LOOP_COUNT)
+            }
+            val interval = (etInterval.text.toString().toLongOrNull() ?: 1000L)
+                .coerceIn(0L, ScriptRepository.MAX_INTERVAL_MS)
             popup.dismiss()
             onStart(PlaybackConfig(selectedScriptId, loops, interval, selectedSpeed, selectedAntiDetect))
         }

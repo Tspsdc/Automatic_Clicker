@@ -12,6 +12,7 @@ import com.example.autoclicker.engine.PlaybackEngine
 import com.example.autoclicker.engine.RecordEngine
 import com.example.autoclicker.model.AppState
 import com.example.autoclicker.model.ScriptEvent
+import com.example.autoclicker.service.connection.ServiceManager
 import com.example.autoclicker.ui.floatwindow.FloatWindowController
 import com.example.autoclicker.util.AppLogger
 import com.example.autoclicker.util.HumanEmulator
@@ -76,8 +77,9 @@ class FloatWindowService : Service() {
                     // 同步更新按钮状态
                     when (state) {
                         is AppState.Playing -> updateButtonStates(false, true, state.isPaused)
-                        is AppState.Countdown -> updateButtonStates(false, false)
-                        else -> { }
+                        is AppState.Countdown -> updateButtonStates(false, true)
+                        is AppState.Idle -> updateButtonStates(false, false)
+                        is AppState.Recording -> updateButtonStates(true, false)
                     }
                 }
             }
@@ -147,7 +149,13 @@ class FloatWindowService : Service() {
         super.onDestroy()
         initialized = false
         instance = null
-        playbackEngine.stop()
+        if (::recordEngine.isInitialized && _appState.value is AppState.Recording) {
+            recordEngine.stop()
+        }
+        if (::playbackEngine.isInitialized) {
+            playbackEngine.stop()
+        }
+        _appState.value = AppState.Idle
         serviceScope.cancel()
         try {
             floatWindowController?.hide()
@@ -257,6 +265,11 @@ class FloatWindowService : Service() {
     }
 
     private fun startRecording() {
+        if (!ServiceManager.isServiceAvailable) {
+            Toast.makeText(this, "无障碍服务不可用", Toast.LENGTH_SHORT).show()
+            AppLogger.warn(TAG, "无障碍服务不可用，拒绝开始录制")
+            return
+        }
         AppLogger.info(TAG, "开始录制")
         recordEngine.start()
         bringFloatToFront()
@@ -340,8 +353,23 @@ class FloatWindowService : Service() {
             AppLogger.warn(TAG, "非空闲状态，无法开始回放")
             return
         }
+        if (!ServiceManager.isServiceAvailable) {
+            Toast.makeText(this, "无障碍服务不可用", Toast.LENGTH_SHORT).show()
+            AppLogger.warn(TAG, "无障碍服务不可用，拒绝开始回放")
+            return
+        }
+        if (events.isEmpty()) {
+            Toast.makeText(this, "脚本没有可播放的操作", Toast.LENGTH_SHORT).show()
+            AppLogger.warn(TAG, "拒绝播放空脚本: $scriptName")
+            return
+        }
+        if (loopCount !in 0..MAX_LOOP_COUNT || intervalMs !in 0L..MAX_INTERVAL_MS) {
+            Toast.makeText(this, "回放参数超出允许范围", Toast.LENGTH_SHORT).show()
+            AppLogger.warn(TAG, "拒绝无效回放参数: loopCount=$loopCount, intervalMs=$intervalMs")
+            return
+        }
         HumanEmulator.level = antiDetectLevel.value
-        playbackEngine.play(
+        val started = playbackEngine.play(
             scriptId = scriptId,
             scriptName = scriptName,
             events = events,
@@ -351,6 +379,10 @@ class FloatWindowService : Service() {
             countdownSeconds = countdownSeconds.value,
             speedMultiplier = speedMultiplier.value
         )
+        if (!started) {
+            Toast.makeText(this, "无法开始回放", Toast.LENGTH_SHORT).show()
+            return
+        }
         updateButtonStates(false, true)
         Toast.makeText(this, "开始回放: $scriptName", Toast.LENGTH_SHORT).show()
         AppLogger.info(TAG, "开始回放: $scriptName")
@@ -399,6 +431,11 @@ class FloatWindowService : Service() {
     fun deleteScript(scriptId: Long) {
         serviceScope.launch {
             scriptRepository.deleteScript(scriptId)
+            if (lastScriptId == scriptId) {
+                lastScriptId = null
+                lastScriptName = null
+                lastScriptEvents = null
+            }
             AppLogger.info(TAG, "脚本已删除")
         }
     }
@@ -411,5 +448,8 @@ class FloatWindowService : Service() {
 
         const val ACTION_STOP_SERVICE = "com.example.autoclicker.STOP_SERVICE"
         const val ACTION_SHOW_FLOAT = "com.example.autoclicker.SHOW_FLOAT"
+
+        private const val MAX_LOOP_COUNT = 1_000_000
+        private const val MAX_INTERVAL_MS = 86_400_000L
     }
 }

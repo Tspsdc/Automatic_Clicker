@@ -35,6 +35,7 @@ class RecordEngine(private val context: Context) {
     private var swipeStartLocalX = 0f
     private var swipeStartLocalY = 0f
     private var downTime = 0L
+    private var lastEventCompletedAt = 0L
 
     private var displayWidth = 0
     private var displayHeight = 0
@@ -90,16 +91,10 @@ class RecordEngine(private val context: Context) {
 
     fun undoLastEvent(): Boolean {
         if (!isRecording || events.isEmpty()) return false
-        events.removeLastOrNull()
-        // 清理对应的触点（滑动产生两个触点）
-        val lastEvent = events.lastOrNull()
-        if (lastEvent != null) {
+        val removedEvent = events.removeLastOrNull() ?: return false
+        touchPoints.removeLastOrNull()
+        if (removedEvent.actionType == ActionType.SWIPE) {
             touchPoints.removeLastOrNull()
-            if (lastEvent.actionType == ActionType.SWIPE) {
-                touchPoints.removeLastOrNull()
-            }
-        } else {
-            touchPoints.clear()
         }
         recordingOverlay?.invalidate()
         AppLogger.info(TAG, "撤销上一个操作, 剩余: ${events.size}")
@@ -125,6 +120,7 @@ class RecordEngine(private val context: Context) {
         events.clear()
         touchPoints.clear()
         recordingStartTime = System.currentTimeMillis()
+        lastEventCompletedAt = recordingStartTime
         isRecording = true
 
         createOverlay()
@@ -184,8 +180,6 @@ class RecordEngine(private val context: Context) {
 
                 try {
                     val now = System.currentTimeMillis()
-                    val delayFromStart = now - recordingStartTime
-
                     when (event.actionMasked) {
                         MotionEvent.ACTION_DOWN -> {
                             swipeStartX = event.rawX
@@ -228,13 +222,14 @@ class RecordEngine(private val context: Context) {
                                 ScriptEvent(
                                     xPercent = CoordinateConverter.toPercentX(swipeStartX, displayWidth),
                                     yPercent = CoordinateConverter.toPercentY(swipeStartY, displayHeight),
-                                    delayMs = delayFromStart - lastDelaySum(),
+                                    delayMs = (downTime - lastEventCompletedAt).coerceAtLeast(0L),
                                     actionType = actionType,
                                     endXPercent = endXPercent,
                                     endYPercent = endYPercent,
                                     durationMs = if (actionType != ActionType.CLICK) durationMs else null
                                 )
                             )
+                            lastEventCompletedAt = now
 
                             // 添加触点标识（使用 View 本地坐标以正确定位）
                             addTouchPoint(swipeStartLocalX, swipeStartLocalY)
@@ -248,24 +243,32 @@ class RecordEngine(private val context: Context) {
                             setOverlayTouchable(false)
                             // 使用手势完成回调精确恢复触摸，避免 postDelayed 估算导致的
                             // 竞态条件：覆盖层过早恢复会重复捕获、过晚恢复会丢失快速连点
-                            val restoreTouchable: () -> Unit = {
+                            val restoreTouchable: (Boolean) -> Unit = {
                                 recordingOverlay?.post {
                                     if (isRecording) setOverlayTouchable(true)
                                 }
                             }
-                            when (actionType) {
+                            val dispatched = when (actionType) {
                                 ActionType.CLICK -> ServiceManager.click(swipeStartX, swipeStartY, onComplete = restoreTouchable)
                                 ActionType.LONG_PRESS -> ServiceManager.longPress(swipeStartX, swipeStartY, durationMs, onComplete = restoreTouchable)
                                 ActionType.SWIPE -> ServiceManager.swipe(
                                     swipeStartX, swipeStartY, event.rawX, event.rawY, durationMs, onComplete = restoreTouchable
                                 )
                             }
+                            if (!dispatched) {
+                                AppLogger.warn(TAG, "手势分发被拒绝，立即恢复录制层触摸")
+                                restoreTouchable(false)
+                            }
+                        }
+
+                        MotionEvent.ACTION_CANCEL -> {
+                            downTime = 0L
                         }
                     }
                 } catch (e: Exception) {
                     AppLogger.error(TAG, "录制触摸事件处理异常", e)
                 }
-                return false
+                return true
             }
         }
 
@@ -315,11 +318,6 @@ class RecordEngine(private val context: Context) {
         } catch (e: Exception) {
             AppLogger.error(TAG, "切换覆盖层触摸状态失败", e)
         }
-    }
-
-    private fun lastDelaySum(): Long {
-        if (events.isEmpty()) return 0
-        return events.sumOf { it.delayMs }
     }
 
     private fun addTouchPoint(x: Float, y: Float) {

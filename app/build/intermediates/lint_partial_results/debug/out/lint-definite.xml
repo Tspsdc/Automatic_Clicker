@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.2.0" type="incidents">
+
+    <incident
+        id="VectorPath"
+        severity="warning"
+        message="Very long vector path (909 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_settings.xml"
+            line="8"
+            column="27"
+            startOffset="254"
+            endLine="8"
+            endColumn="936"
+            endOffset="1163"/>
+    </incident>
+
+    <incident
+        id="UselessParent"
+        severity="warning"
+        message="This `ScrollView` layout or its `LinearLayout` parent is possibly unnecessary; transfer the `background` attribute to the other view">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="10"
+            column="6"
+            startOffset="338"
+            endLine="10"
+            endColumn="16"
+            endOffset="348"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;已保存的脚本&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="169"
+            column="21"
+            startOffset="7524"
+            endLine="169"
+            endColumn="42"
+            endOffset="7545"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;导入&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="178"
+            column="21"
+            startOffset="7938"
+            endLine="178"
+            endColumn="38"
+            endOffset="7955"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;导出&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_script.xml"
+            line="58"
+            column="13"
+            startOffset="2139"
+            endLine="58"
+            endColumn="44"
+            endOffset="2170"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;删除&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_script.xml"
+            line="67"
+            column="13"
+            startOffset="2497"
+            endLine="67"
+            endColumn="44"
+            endOffset="2528"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;选择脚本&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="13"
+            column="9"
+            startOffset="421"
+            endLine="13"
+            endColumn="28"
+            endOffset="440"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;回放参数&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="34"
+            column="9"
+            startOffset="1104"
+            endLine="34"
+            endColumn="28"
+            endOffset="1123"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;循环次数&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="49"
+            column="13"
+            startOffset="1587"
+            endLine="49"
+            endColumn="32"
+            endOffset="1606"/>
+    </incident>
+
+    <incident
+        id="Autofill"
+        severity="warning"
+        message="Missing `autofillHints` attribute">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set autofillHints"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="autofillHints"
+                value=""
+                dot="0"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAutofill=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAutofill"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="53"
+            column="10"
+            startOffset="1696"
+            endLine="53"
+            endColumn="18"
+            endOffset="1704"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;1&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="57"
+            column="13"
+            startOffset="1842"
+            endLine="57"
+            endColumn="29"
+            endOffset="1858"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;∞&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="67"
+            column="13"
+            startOffset="2189"
+            endLine="67"
+            endColumn="29"
+            endOffset="2205"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;循环间隔(ms)&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="88"
+            column="13"
+            startOffset="2906"
+            endLine="88"
+            endColumn="36"
+            endOffset="2929"/>
+    </incident>
+
+    <incident
+        id="Autofill"
+        severity="warning"
+        message="Missing `autofillHints` attribute">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set autofillHints"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="autofillHints"
+                value=""
+                dot="0"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAutofill=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAutofill"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="92"
+            column="10"
+            startOffset="3019"
+            endLine="92"
+            endColumn="18"
+            endOffset="3027"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;1000&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="96"
+            column="13"
+            startOffset="3164"
+            endLine="96"
+            endColumn="32"
+            endOffset="3183"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;播放速度&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="114"
+            column="13"
+            startOffset="3764"
+            endLine="114"
+            endColumn="32"
+            endOffset="3783"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;1x&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="122"
+            column="13"
+            startOffset="4014"
+            endLine="122"
+            endColumn="30"
+            endOffset="4031"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;反检测等级&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="142"
+            column="13"
+            startOffset="4694"
+            endLine="142"
+            endColumn="33"
+            endOffset="4714"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;中&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="150"
+            column="13"
+            startOffset="4951"
+            endLine="150"
+            endColumn="29"
+            endOffset="4967"/>
+    </incident>
+
+    <incident
+        id="ButtonStyle"
+        severity="warning"
+        message="Buttons in button bars should be borderless; use `style=&quot;?android:attr/buttonBarButtonStyle&quot;` (and `?android:attr/buttonBarStyle` on the parent)">
+        <fix-composite
+            description="Make borderless">
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarStyle">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+                    startOffset="5415"
+                    endOffset="6206"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+                    startOffset="5569"
+                    endOffset="5848"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+                    startOffset="5858"
+                    endOffset="6186"/>
+            </fix-attribute>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="170"
+            column="10"
+            startOffset="5570"
+            endLine="170"
+            endColumn="16"
+            endOffset="5576"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;取消&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="175"
+            column="13"
+            startOffset="5748"
+            endLine="175"
+            endColumn="30"
+            endOffset="5765"/>
+    </incident>
+
+    <incident
+        id="ButtonStyle"
+        severity="warning"
+        message="Buttons in button bars should be borderless; use `style=&quot;?android:attr/buttonBarButtonStyle&quot;` (and `?android:attr/buttonBarStyle` on the parent)">
+        <fix-composite
+            description="Make borderless">
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarStyle">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+                    startOffset="5415"
+                    endOffset="6206"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+                    startOffset="5569"
+                    endOffset="5848"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+                    startOffset="5858"
+                    endOffset="6186"/>
+            </fix-attribute>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="179"
+            column="10"
+            startOffset="5859"
+            endLine="179"
+            endColumn="16"
+            endOffset="5865"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;开始播放&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="184"
+            column="13"
+            startOffset="6036"
+            endLine="184"
+            endColumn="32"
+            endOffset="6055"/>
+    </incident>
+
+    <incident
+        id="MonochromeLauncherIcon"
+        severity="warning"
+        message="The application adaptive icon is missing a monochrome tag">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-anydpi-v26/ic_launcher.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="5"
+            endColumn="17"
+            endOffset="272"/>
+    </incident>
+
+    <incident
+        id="ClickableViewAccessibility"
+        severity="warning"
+        message="Custom view anonymous class overrides `onTouchEvent` but not `performClick`">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/engine/RecordEngine.kt"
+            line="178"
+            column="26"
+            startOffset="6581"
+            endLine="178"
+            endColumn="38"
+            endOffset="6593"/>
+    </incident>
+
+    <incident
+        id="Recycle"
+        severity="warning"
+        message="This `InputStream` should be freed up after use with `#close()`">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/MainActivity.kt"
+            line="313"
+            column="43"
+            startOffset="11889"
+            endLine="313"
+            endColumn="58"
+            endOffset="11904"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is always >= 24">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/service/FloatWindowService.kt"
+            line="92"
+            column="29"
+            startOffset="3527"
+            endLine="92"
+            endColumn="75"
+            endOffset="3573"/>
+    </incident>
+
+    <incident
+        id="ClickableViewAccessibility"
+        severity="warning"
+        message="`onTouch` lambda should call `View#performClick` when a click is detected">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/floatwindow/FloatWindowView.kt"
+            line="127"
+            column="40"
+            startOffset="4667"
+            endLine="166"
+            endColumn="10"
+            endOffset="6500"/>
+    </incident>
+
+    <incident
+        id="NotifyDataSetChanged"
+        severity="warning"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/floatwindow/FloatWindowView.kt"
+            line="241"
+            column="21"
+            startOffset="9615"
+            endLine="241"
+            endColumn="43"
+            endOffset="9637"/>
+    </incident>
+
+    <incident
+        id="NotifyDataSetChanged"
+        severity="warning"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/floatwindow/FloatWindowView.kt"
+            line="241"
+            column="21"
+            startOffset="9615"
+            endLine="241"
+            endColumn="43"
+            endOffset="9637"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="This field leaks a context object">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/home/HomeViewModel.kt"
+            line="56"
+            column="5"
+            startOffset="2608"
+            endLine="56"
+            endColumn="57"
+            endOffset="2660"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/home/ScriptAdapter.kt"
+            line="46"
+            column="27"
+            startOffset="1953"
+            endLine="46"
+            endColumn="80"
+            endOffset="2006"/>
+    </incident>
+
+    <incident
+        id="ConstantLocale"
+        severity="warning"
+        message="Assigning `Locale.getDefault()` to a final static field is suspicious; this code will not work correctly if the user changes locale while the app is running">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/util/AppLogger.kt"
+            line="20"
+            column="74"
+            startOffset="558"
+            endLine="20"
+            endColumn="93"
+            endOffset="577"/>
+    </incident>
+
+    <incident
+        id="ConstantLocale"
+        severity="warning"
+        message="Assigning `Locale.getDefault()` to a final static field is suspicious; this code will not work correctly if the user changes locale while the app is running">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/util/AppLogger.kt"
+            line="21"
+            column="63"
+            startOffset="641"
+            endLine="21"
+            endColumn="82"
+            endOffset="660"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is always >= 24">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/util/PermissionHelper.kt"
+            line="14"
+            column="20"
+            startOffset="364"
+            endLine="14"
+            endColumn="66"
+            endOffset="410"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme_AutoClicker`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="8"
+            column="5"
+            startOffset="292"
+            endLine="8"
+            endColumn="43"
+            endOffset="330"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `?attr/selectableItemBackground` with a theme that also paints a background (inferred theme is `@style/Theme.AutoClicker`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_script_picker.xml"
+            line="10"
+            column="5"
+            startOffset="331"
+            endLine="10"
+            endColumn="56"
+            endOffset="382"/>
+    </incident>
+
+    <incident
+        id="InflateParams"
+        severity="warning"
+        message="Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout&apos;s root element)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/floatwindow/FloatWindowView.kt"
+            line="43"
+            column="60"
+            startOffset="1619"
+            endLine="43"
+            endColumn="64"
+            endOffset="1623"/>
+    </incident>
+
+    <incident
+        id="InflateParams"
+        severity="warning"
+        message="Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout&apos;s root element)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/floatwindow/FloatWindowView.kt"
+            line="202"
+            column="83"
+            startOffset="7955"
+            endLine="202"
+            endColumn="87"
+            endOffset="7959"/>
+    </incident>
+
+</incidents>

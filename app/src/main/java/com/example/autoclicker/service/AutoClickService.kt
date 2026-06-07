@@ -31,7 +31,12 @@ class AutoClickService : AccessibilityService() {
         AppLogger.info(TAG, "无障碍服务已销毁")
     }
 
-    fun performClick(x: Float, y: Float, durationMs: Long = 50L, onComplete: (() -> Unit)? = null): Boolean {
+    fun performClick(
+        x: Float,
+        y: Float,
+        durationMs: Long = 50L,
+        onComplete: ((Boolean) -> Unit)? = null
+    ): Boolean {
         val path = Path().apply { moveTo(x, y) }
         val gesture = GestureDescription.Builder()
             .addStroke(GestureDescription.StrokeDescription(path, 0, durationMs))
@@ -40,7 +45,12 @@ class AutoClickService : AccessibilityService() {
         return dispatchGesture(gesture, callback, null)
     }
 
-    fun performLongPress(x: Float, y: Float, durationMs: Long = 800L, onComplete: (() -> Unit)? = null): Boolean {
+    fun performLongPress(
+        x: Float,
+        y: Float,
+        durationMs: Long = 800L,
+        onComplete: ((Boolean) -> Unit)? = null
+    ): Boolean {
         val path = Path().apply { moveTo(x, y) }
         val gesture = GestureDescription.Builder()
             .addStroke(GestureDescription.StrokeDescription(path, 0, durationMs))
@@ -53,7 +63,7 @@ class AutoClickService : AccessibilityService() {
         startX: Float, startY: Float,
         endX: Float, endY: Float,
         durationMs: Long = 500L,
-        onComplete: (() -> Unit)? = null
+        onComplete: ((Boolean) -> Unit)? = null
     ): Boolean {
         val path = Path().apply {
             moveTo(startX, startY)
@@ -63,7 +73,11 @@ class AutoClickService : AccessibilityService() {
     }
 
     /** 使用预构建 Path（含贝塞尔曲线）执行滑动手势 */
-    fun dispatchCurvedSwipe(path: Path, durationMs: Long, onComplete: (() -> Unit)? = null): Boolean {
+    fun dispatchCurvedSwipe(
+        path: Path,
+        durationMs: Long,
+        onComplete: ((Boolean) -> Unit)? = null
+    ): Boolean {
         val gesture = GestureDescription.Builder()
             .addStroke(GestureDescription.StrokeDescription(path, 0, durationMs))
             .build()
@@ -71,11 +85,16 @@ class AutoClickService : AccessibilityService() {
         return dispatchGesture(gesture, callback, null)
     }
 
-    private fun makeCallback(onComplete: (() -> Unit)?): GestureResultCallback? {
+    private fun makeCallback(onComplete: ((Boolean) -> Unit)?): GestureResultCallback? {
         if (onComplete == null) return null
         return object : GestureResultCallback() {
-            override fun onCompleted(gestureDescription: GestureDescription?) { onComplete() }
-            override fun onCancelled(gestureDescription: GestureDescription?) { onComplete() }
+            override fun onCompleted(gestureDescription: GestureDescription?) {
+                onComplete(true)
+            }
+
+            override fun onCancelled(gestureDescription: GestureDescription?) {
+                onComplete(false)
+            }
         }
     }
 

@@ -18,19 +18,40 @@ object ServiceManager {
     val isServiceAvailable: Boolean
         get() = serviceRef?.get() != null
 
-    fun click(x: Float, y: Float, durationMs: Long = 50L, onComplete: (() -> Unit)? = null): Boolean {
+    fun click(
+        x: Float,
+        y: Float,
+        durationMs: Long = 50L,
+        onComplete: ((Boolean) -> Unit)? = null
+    ): Boolean {
         return serviceRef?.get()?.performClick(x, y, durationMs, onComplete) ?: false
     }
 
-    fun longPress(x: Float, y: Float, durationMs: Long = 800L, onComplete: (() -> Unit)? = null): Boolean {
+    fun longPress(
+        x: Float,
+        y: Float,
+        durationMs: Long = 800L,
+        onComplete: ((Boolean) -> Unit)? = null
+    ): Boolean {
         return serviceRef?.get()?.performLongPress(x, y, durationMs, onComplete) ?: false
     }
 
-    fun swipe(startX: Float, startY: Float, endX: Float, endY: Float, durationMs: Long = 500L, onComplete: (() -> Unit)? = null): Boolean {
+    fun swipe(
+        startX: Float,
+        startY: Float,
+        endX: Float,
+        endY: Float,
+        durationMs: Long = 500L,
+        onComplete: ((Boolean) -> Unit)? = null
+    ): Boolean {
         return serviceRef?.get()?.performSwipe(startX, startY, endX, endY, durationMs, onComplete) ?: false
     }
 
-    fun curvedSwipe(path: android.graphics.Path, durationMs: Long, onComplete: (() -> Unit)? = null): Boolean {
+    fun curvedSwipe(
+        path: android.graphics.Path,
+        durationMs: Long,
+        onComplete: ((Boolean) -> Unit)? = null
+    ): Boolean {
         return serviceRef?.get()?.dispatchCurvedSwipe(path, durationMs, onComplete) ?: false
     }
 }

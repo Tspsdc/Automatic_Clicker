@@ -1,0 +1,402 @@
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\floatwindow\FloatWindowView.kt:89: Warning: Field requires API level 26 (current min is 24): android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY [InlinedApi]
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\engine\PlaybackEngine.kt:216: Warning: Field requires API level 26 (current min is 24): android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY [InlinedApi]
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\engine\PlaybackIndicatorView.kt:84: Warning: Field requires API level 26 (current min is 24): android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY [InlinedApi]
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\engine\RecordEngine.kt:278: Warning: Field requires API level 26 (current min is 24): android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY [InlinedApi]
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\floatwindow\FloatWindowView.kt:43: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+        rootView = inflater.inflate(R.layout.float_window, null)
+                                                           ~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\floatwindow\FloatWindowView.kt:202: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+        val view = LayoutInflater.from(ctx).inflate(R.layout.popup_playback_menu, null)
+                                                                                  ~~~~
+
+   Explanation for issues of type "InflateParams":
+   When inflating a layout, avoid passing in null as the parent view, since
+   otherwise any layout parameters on the root of the inflated layout will be
+   ignored.
+
+   https://www.bignerdranch.com/blog/understanding-androids-layoutinflater-inflate/
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\floatwindow\FloatWindowView.kt:241: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+                    notifyDataSetChanged()
+                    ~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\floatwindow\FloatWindowView.kt:241: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+                    notifyDataSetChanged()
+                    ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotifyDataSetChanged":
+   The RecyclerView adapter's onNotifyDataSetChanged method does not specify
+   what about the data set has changed, forcing any observers to assume that
+   all existing items and structure may no longer be valid. `LayoutManager`s
+   will be forced to fully rebind and relayout all visible views.
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\MainActivity.kt:313: Warning: This InputStream should be freed up after use with #close() [Recycle]
+            val jsonStr = contentResolver.openInputStream(uri)?.use(::readLimitedUtf8)
+                                          ~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Recycle":
+   Many resources, such as TypedArrays, VelocityTrackers, etc., should be
+   recycled (with a recycle() call) after use. This lint check looks for
+   missing recycle() calls.
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\service\FloatWindowService.kt:92: Warning: Unnecessary; SDK_INT is always >= 24 [ObsoleteSdkInt]
+            val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\util\PermissionHelper.kt:14: Warning: Unnecessary; SDK_INT is always >= 24 [ObsoleteSdkInt]
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\home\HomeViewModel.kt:56: Warning: This field leaks a context object [StaticFieldLeak]
+    private var boundService: FloatWindowService? = null
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\drawable\ic_settings.xml:8: Warning: Very long vector path (909 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector. [VectorPath]
+        android:pathData="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94 0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35c-0.59,0.24 -1.13,0.57 -1.62,0.94l-2.39,-0.96c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6 3.6,1.62 3.6,3.6 -1.62,3.6 -3.6,3.6z" />
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "VectorPath":
+   Using long vector paths is bad for performance. There are several ways to
+   make the pathData shorter:
+   * Using less precision
+   * Removing some minor details
+   * Using the Android Studio vector conversion tool
+   * Rasterizing the image (converting to PNG)
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\activity_main.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme_AutoClicker) [Overdraw]
+    android:background="@color/background">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\item_script_picker.xml:10: Warning: Possible overdraw: Root element paints background ?attr/selectableItemBackground with a theme that also paints a background (inferred theme is @style/Theme.AutoClicker) [Overdraw]
+    android:background="?attr/selectableItemBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml:2: Warning: The resource R.mipmap.ic_launcher appears to be unused [UnusedResources]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Learn\project\Automatic_clicker\app\src\main\res\drawable\ic_launcher_background.xml:2: Warning: The resource R.drawable.ic_launcher_background appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+D:\Learn\project\Automatic_clicker\app\src\main\res\drawable\ic_launcher_foreground.xml:2: Warning: The resource R.drawable.ic_launcher_foreground appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+D:\Learn\project\Automatic_clicker\app\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml:2: Warning: The resource R.mipmap.ic_launcher_round appears to be unused [UnusedResources]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\item_script_picker.xml:2: Warning: The resource R.layout.item_script_picker appears to be unused [UnusedResources]
+<TextView
+^
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:19: Warning: The resource R.string.script_save_hint appears to be unused [UnusedResources]
+    <string name="script_save_hint">输入脚本名称</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:20: Warning: The resource R.string.script_saved appears to be unused [UnusedResources]
+    <string name="script_saved">脚本已保存</string>
+            ~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:21: Warning: The resource R.string.script_deleted appears to be unused [UnusedResources]
+    <string name="script_deleted">脚本已删除</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:22: Warning: The resource R.string.recording_started appears to be unused [UnusedResources]
+    <string name="recording_started">开始录制</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:23: Warning: The resource R.string.recording_stopped appears to be unused [UnusedResources]
+    <string name="recording_stopped">录制停止</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:24: Warning: The resource R.string.playback_started appears to be unused [UnusedResources]
+    <string name="playback_started">开始回放</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:25: Warning: The resource R.string.playback_completed appears to be unused [UnusedResources]
+    <string name="playback_completed">回放完成</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:27: Warning: The resource R.string.service_stopped appears to be unused [UnusedResources]
+    <string name="service_stopped">服务已停止</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:28: Warning: The resource R.string.label_loop_count appears to be unused [UnusedResources]
+    <string name="label_loop_count">循环次数</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:29: Warning: The resource R.string.label_interval appears to be unused [UnusedResources]
+    <string name="label_interval">回放间隔 (毫秒)</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\values\strings.xml:30: Warning: The resource R.string.hint_infinite appears to be unused [UnusedResources]
+    <string name="hint_infinite">0 = 无限循环</string>
+            ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\activity_main.xml:10: Warning: This ScrollView layout or its LinearLayout parent is possibly unnecessary; transfer the background attribute to the other view [UselessParent]
+    <ScrollView
+     ~~~~~~~~~~
+
+   Explanation for issues of type "UselessParent":
+   A layout with children that has no siblings, is not a scrollview or a root
+   layout, and does not have a background, can be removed and have its
+   children moved directly into the parent for a flatter and more efficient
+   layout hierarchy.
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+
+   Explanation for issues of type "MonochromeLauncherIcon":
+   If android:roundIcon and android:icon are both in your manifest, you must
+   either remove the reference to android:roundIcon if it is not needed; or,
+   supply the monochrome icon in the drawable defined by the android:roundIcon
+   and android:icon attribute.
+
+   For example, if android:roundIcon and android:icon are both in the
+   manifest, a launcher might choose to use android:roundIcon over
+   android:icon to display the adaptive app icon. Therefore, your themed
+   application iconwill not show if your monochrome attribute is not also
+   specified in android:roundIcon.
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:170: Warning: Buttons in button bars should be borderless; use style="?android:attr/buttonBarButtonStyle" (and ?android:attr/buttonBarStyle on the parent) [ButtonStyle]
+        <Button
+         ~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:179: Warning: Buttons in button bars should be borderless; use style="?android:attr/buttonBarButtonStyle" (and ?android:attr/buttonBarStyle on the parent) [ButtonStyle]
+        <Button
+         ~~~~~~
+
+   Explanation for issues of type "ButtonStyle":
+   Button bars typically use a borderless style for the buttons. Set the
+   style="?android:attr/buttonBarButtonStyle" attribute on each of the
+   buttons, and set style="?android:attr/buttonBarStyle" on the parent layout
+
+   https://d.android.com/r/studio-ui/designer/material/dialogs
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:53: Warning: Missing autofillHints attribute [Autofill]
+        <EditText
+         ~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:92: Warning: Missing autofillHints attribute [Autofill]
+        <EditText
+         ~~~~~~~~
+
+   Explanation for issues of type "Autofill":
+   Specify an autofillHints attribute when targeting SDK version 26 or higher
+   or explicitly specify that the view is not important for autofill. Your app
+   can help an autofill service classify the data correctly by providing the
+   meaning of each view that could be autofillable, such as views representing
+   usernames, passwords, credit card fields, email addresses, etc.
+
+   The hints can have any value, but it is recommended to use predefined
+   values like 'username' for a username or 'creditCardNumber' for a credit
+   card number. For a list of all predefined autofill hint constants, see the
+   AUTOFILL_HINT_ constants in the View reference at
+   https://developer.android.com/reference/android/view/View.html.
+
+   You can mark a view unimportant for autofill by specifying an
+   importantForAutofill attribute on that view or a parent view. See
+   https://developer.android.com/reference/android/view/View.html#setImportant
+   ForAutofill(int).
+
+   https://developer.android.com/guide/topics/text/autofill.html
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\floatwindow\FloatWindowView.kt:127: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+        touchSource.setOnTouchListener { _, event ->
+                                       ^
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\engine\RecordEngine.kt:178: Warning: Custom view anonymous class overrides onTouchEvent but not performClick [ClickableViewAccessibility]
+            override fun onTouchEvent(event: MotionEvent): Boolean {
+                         ~~~~~~~~~~~~
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:53: Warning: Missing accessibility label: provide either a view with an android:labelFor that references this view or provide an android:hint [LabelFor]
+        <EditText
+         ~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:92: Warning: Missing accessibility label: provide either a view with an android:labelFor that references this view or provide an android:hint [LabelFor]
+        <EditText
+         ~~~~~~~~
+
+   Explanation for issues of type "LabelFor":
+   Editable text fields should provide an android:hint or, provided your
+   minSdkVersion is at least 17, they may be referenced by a view with a
+   android:labelFor attribute.
+
+   When using android:labelFor, be sure to provide an android:text or an
+   android:contentDescription.
+
+   If your view is labeled but by a label in a different layout which includes
+   this one, just suppress this warning from lint.
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\util\AppLogger.kt:20: Warning: Assigning Locale.getDefault() to a final static field is suspicious; this code will not work correctly if the user changes locale while the app is running [ConstantLocale]
+    private val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.getDefault())
+                                                                         ~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\util\AppLogger.kt:21: Warning: Assigning Locale.getDefault() to a final static field is suspicious; this code will not work correctly if the user changes locale while the app is running [ConstantLocale]
+    private val fileDateFormat = SimpleDateFormat("yyyyMMdd", Locale.getDefault())
+                                                              ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ConstantLocale":
+   Assigning Locale.getDefault() to a constant is suspicious, because the
+   locale can change while the app is running.
+
+D:\Learn\project\Automatic_clicker\app\src\main\java\com\example\autoclicker\ui\home\ScriptAdapter.kt:46: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            tvInfo.text = "${script.events.size} 个操作 | ${loopStr}循环 | $dateStr"
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\activity_main.xml:169: Warning: Hardcoded string "已保存的脚本", should use @string resource [HardcodedText]
+                    android:text="已保存的脚本"
+                    ~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\activity_main.xml:178: Warning: Hardcoded string "导入", should use @string resource [HardcodedText]
+                    android:text="导入"
+                    ~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\item_script.xml:58: Warning: Hardcoded string "导出", should use @string resource [HardcodedText]
+            android:contentDescription="导出"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\item_script.xml:67: Warning: Hardcoded string "删除", should use @string resource [HardcodedText]
+            android:contentDescription="删除"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:13: Warning: Hardcoded string "选择脚本", should use @string resource [HardcodedText]
+        android:text="选择脚本"
+        ~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:34: Warning: Hardcoded string "回放参数", should use @string resource [HardcodedText]
+        android:text="回放参数"
+        ~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:49: Warning: Hardcoded string "循环次数", should use @string resource [HardcodedText]
+            android:text="循环次数"
+            ~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:57: Warning: Hardcoded string "1", should use @string resource [HardcodedText]
+            android:text="1"
+            ~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:67: Warning: Hardcoded string "∞", should use @string resource [HardcodedText]
+            android:text="∞"
+            ~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:88: Warning: Hardcoded string "循环间隔(ms)", should use @string resource [HardcodedText]
+            android:text="循环间隔(ms)"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:96: Warning: Hardcoded string "1000", should use @string resource [HardcodedText]
+            android:text="1000"
+            ~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:114: Warning: Hardcoded string "播放速度", should use @string resource [HardcodedText]
+            android:text="播放速度"
+            ~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:122: Warning: Hardcoded string "1x", should use @string resource [HardcodedText]
+            android:text="1x"
+            ~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:142: Warning: Hardcoded string "反检测等级", should use @string resource [HardcodedText]
+            android:text="反检测等级"
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:150: Warning: Hardcoded string "中", should use @string resource [HardcodedText]
+            android:text="中"
+            ~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:175: Warning: Hardcoded string "取消", should use @string resource [HardcodedText]
+            android:text="取消"
+            ~~~~~~~~~~~~~~~~~
+D:\Learn\project\Automatic_clicker\app\src\main\res\layout\popup_playback_menu.xml:184: Warning: Hardcoded string "开始播放", should use @string resource [HardcodedText]
+            android:text="开始播放"
+            ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 61 warnings

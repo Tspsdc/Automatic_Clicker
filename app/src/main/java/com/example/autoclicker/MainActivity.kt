@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.autoclicker.model.AppState
 import com.example.autoclicker.model.Script
+import com.example.autoclicker.data.repository.ScriptRepository
 import com.example.autoclicker.service.FloatWindowService
 import com.example.autoclicker.ui.home.HomeViewModel
 import com.example.autoclicker.ui.home.ScriptAdapter
@@ -29,6 +30,7 @@ import android.widget.CheckBox
 import android.widget.TextView
 import android.widget.LinearLayout
 import android.widget.Toast
+import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -177,7 +179,8 @@ class MainActivity : AppCompatActivity() {
     private fun updateServiceButtonStates(state: AppState) {
         FloatWindowService.instance?.updateButtonStates(
             state is AppState.Recording,
-            state is AppState.Playing
+            state is AppState.Playing || state is AppState.Countdown,
+            (state as? AppState.Playing)?.isPaused == true
         )
         btnStartService.text = if (isFloatServiceRunning()) "停止服务" else getString(R.string.btn_start_service)
     }
@@ -307,16 +310,30 @@ class MainActivity : AppCompatActivity() {
 
     private fun importScriptFromUri(uri: Uri) {
         try {
-            val jsonStr = contentResolver.openInputStream(uri)?.use { inStream ->
-                inStream.bufferedReader().readText()
-            } ?: return
+            val jsonStr = contentResolver.openInputStream(uri)?.use(::readLimitedUtf8)
+                ?: throw IllegalArgumentException("无法读取所选文件")
 
             viewModel.importScript(jsonStr)
-            Toast.makeText(this, "导入成功", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             AppLogger.error(TAG, "导入脚本失败", e)
             Toast.makeText(this, "导入失败: ${e.message}", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun readLimitedUtf8(input: java.io.InputStream): String {
+        val output = ByteArrayOutputStream()
+        val buffer = ByteArray(8 * 1024)
+        var total = 0
+        while (true) {
+            val count = input.read(buffer)
+            if (count < 0) break
+            total += count
+            require(total <= ScriptRepository.MAX_IMPORT_BYTES) {
+                "导入文件不能超过 ${ScriptRepository.MAX_IMPORT_BYTES / 1024 / 1024}MB"
+            }
+            output.write(buffer, 0, count)
+        }
+        return output.toString(Charsets.UTF_8.name())
     }
 
     companion object {
@@ -433,8 +450,10 @@ class MainActivity : AppCompatActivity() {
             .setView(inputLayout)
             .setPositiveButton("确定") { _, _ ->
                 val countdown = countdownInput.text?.toString()?.toIntOrNull() ?: 3
-                val loops = loopInput.text?.toString()?.toIntOrNull() ?: 1
-                val interval = intervalInput.text?.toString()?.toLongOrNull() ?: 1000L
+                val loops = (loopInput.text?.toString()?.toIntOrNull() ?: 1)
+                    .coerceIn(0, ScriptRepository.MAX_LOOP_COUNT)
+                val interval = (intervalInput.text?.toString()?.toLongOrNull() ?: 1000L)
+                    .coerceIn(0L, ScriptRepository.MAX_INTERVAL_MS)
                 viewModel.updatePlaybackSettings(loops, interval, countdown.coerceIn(0, 10), selectedSpeed, selectedAntiDetect)
                 viewModel.showPlaybackIndicator.value = indicatorCheck.isChecked
             }

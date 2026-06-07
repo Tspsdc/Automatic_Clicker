@@ -21,8 +21,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlin.coroutines.resume
 
-@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class PlaybackEngine(private val context: Context) {
 
     private val gestureEngine = GestureEngine()
@@ -43,8 +43,17 @@ class PlaybackEngine(private val context: Context) {
         scriptId: Long, scriptName: String, events: List<ScriptEvent>,
         loopCount: Int, intervalMs: Long, showIndicator: Boolean = false,
         countdownSeconds: Int = 3, speedMultiplier: Float = 1.0f
-    ) {
+    ): Boolean {
         stop()
+
+        if (events.isEmpty()) {
+            AppLogger.warn(TAG, "拒绝播放空脚本: $scriptName")
+            return false
+        }
+        if (speedMultiplier <= 0f || !speedMultiplier.isFinite()) {
+            AppLogger.warn(TAG, "拒绝无效播放速度: $speedMultiplier")
+            return false
+        }
 
         val totalLoops = if (loopCount <= 0) Int.MAX_VALUE else loopCount
         var displayWidth = context.resources.displayMetrics.widthPixels
@@ -112,12 +121,16 @@ class PlaybackEngine(private val context: Context) {
                         if (thinkingPause > 0) {
                             delay(thinkingPause)
                         }
+                        checkPaused()
 
                         val metrics = context.resources.displayMetrics
                         displayWidth = metrics.widthPixels
                         displayHeight = metrics.heightPixels
 
-                        gestureEngine.execute(event, displayWidth, displayHeight)
+                        val completed = gestureEngine.execute(event, displayWidth, displayHeight)
+                        if (!completed) {
+                            throw IllegalStateException("手势分发失败或被系统取消，事件=${index + 1}")
+                        }
                     }
 
                     if (loop < totalLoops && intervalMs > 0) {
@@ -142,6 +155,7 @@ class PlaybackEngine(private val context: Context) {
                 resumeAction = null
             }
         }
+        return true
     }
 
     fun stop() {
@@ -179,7 +193,7 @@ class PlaybackEngine(private val context: Context) {
         if (isPaused) {
             kotlinx.coroutines.suspendCancellableCoroutine<Unit> { cont ->
                 resumeAction = {
-                    if (cont.isActive) cont.resume(Unit) {}
+                    if (cont.isActive) cont.resume(Unit)
                 }
             }
         }

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.2.0" type="conditional_incidents">
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="53"
+            column="10"
+            startOffset="1696"
+            endLine="53"
+            endColumn="18"
+            endOffset="1704"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/popup_playback_menu.xml"
+            line="92"
+            column="10"
+            startOffset="3019"
+            endLine="92"
+            endColumn="18"
+            endOffset="3027"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/engine/PlaybackEngine.kt"
+            line="216"
+            column="13"
+            startOffset="8043"
+            endLine="216"
+            endColumn="64"
+            endOffset="8094"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Field requires API level 26 (current min is %1$s): `android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/engine/PlaybackIndicatorView.kt"
+            line="84"
+            column="13"
+            startOffset="2964"
+            endLine="84"
+            endColumn="64"
+            endOffset="3015"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Field requires API level 26 (current min is %1$s): `android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/engine/RecordEngine.kt"
+            line="278"
+            column="13"
+            startOffset="11651"
+            endLine="278"
+            endColumn="64"
+            endOffset="11702"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Field requires API level 26 (current min is %1$s): `android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/autoclicker/ui/floatwindow/FloatWindowView.kt"
+            line="89"
+            column="13"
+            startOffset="3481"
+            endLine="89"
+            endColumn="64"
+            endOffset="3532"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Field requires API level 26 (current min is %1$s): `android.view.WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY`"/>
+        </map>
+    </incident>
+
+</incidents>

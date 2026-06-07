@@ -47,7 +47,7 @@
             android:src="@drawable/ic_play"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/btn_play"
-            android:tint="@color/primary" />
+            app:tint="@color/primary" />
 
         <ImageButton
             android:id="@+id/btn_script_export"
@@ -56,7 +56,7 @@
             android:src="@drawable/ic_export"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="导出"
-            android:tint="@color/secondary" />
+            app:tint="@color/secondary" />
 
         <ImageButton
             android:id="@+id/btn_script_delete"
@@ -65,7 +65,7 @@
             android:src="@drawable/ic_delete"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="删除"
-            android:tint="@color/secondary" />
+            app:tint="@color/secondary" />
 
     </LinearLayout>
 

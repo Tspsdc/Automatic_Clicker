@@ -10,6 +10,7 @@ import com.example.autoclicker.model.Script
 import com.example.autoclicker.service.FloatWindowService
 import com.example.autoclicker.util.AppLogger
 import com.example.autoclicker.util.HumanEmulator
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -52,7 +53,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _fallbackIndicator = MutableStateFlow(true)
     private val _fallbackAntiDetect = MutableStateFlow(HumanEmulator.Level.MEDIUM)
 
-    private var serviceStateBound = false
+    private var boundService: FloatWindowService? = null
+    private var serviceStateJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -64,10 +66,19 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     /** 绑定到 FloatWindowService 的状态流，确保在 Service 启动后调用 */
     fun bindToService() {
-        if (serviceStateBound) return
-        val svc = FloatWindowService.instance ?: return
-        serviceStateBound = true
-        viewModelScope.launch {
+        val svc = FloatWindowService.instance
+        if (svc == null) {
+            serviceStateJob?.cancel()
+            serviceStateJob = null
+            boundService = null
+            _appState.value = AppState.Idle
+            return
+        }
+        if (boundService === svc && serviceStateJob?.isActive == true) return
+
+        serviceStateJob?.cancel()
+        boundService = svc
+        serviceStateJob = viewModelScope.launch {
             svc.appState.collect { state ->
                 _appState.value = state
             }
@@ -142,11 +153,22 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         speedMultiplier: Float = 1.0f,
         antiDetectLevel: HumanEmulator.Level = HumanEmulator.Level.MEDIUM
     ) {
+        val safeLoopCount = loopCount.coerceIn(0, ScriptRepository.MAX_LOOP_COUNT)
+        val safeIntervalMs = intervalMs.coerceIn(0L, ScriptRepository.MAX_INTERVAL_MS)
+        val safeCountdown = countdownSeconds.coerceIn(0, 10)
+        val safeSpeed = speedMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1.0f
+
+        _fallbackLoopCount.value = safeLoopCount
+        _fallbackIntervalMs.value = safeIntervalMs
+        _fallbackCountdown.value = safeCountdown
+        _fallbackSpeed.value = safeSpeed
+        _fallbackAntiDetect.value = antiDetectLevel
+
         FloatWindowService.instance?.let {
-            it.loopCount.value = loopCount
-            it.intervalMs.value = intervalMs
-            it.countdownSeconds.value = countdownSeconds
-            it.speedMultiplier.value = speedMultiplier
+            it.loopCount.value = safeLoopCount
+            it.intervalMs.value = safeIntervalMs
+            it.countdownSeconds.value = safeCountdown
+            it.speedMultiplier.value = safeSpeed
             it.antiDetectLevel.value = antiDetectLevel
             HumanEmulator.level = antiDetectLevel
         }

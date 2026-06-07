@@ -21,6 +21,7 @@ class ScriptRepository(private val scriptDao: ScriptDao) {
     }
 
     suspend fun saveScript(name: String, events: List<ScriptEvent>, loopCount: Int = 1, intervalMs: Long = 1000L): Long {
+        validateScript(name, events, loopCount, intervalMs)
         val eventsJson = eventsToJson(events)
         val entity = ScriptEntity(
             name = name,
@@ -62,11 +63,15 @@ class ScriptRepository(private val scriptDao: ScriptDao) {
 
     suspend fun importFromJson(jsonStr: String): Long {
         return withContext(Dispatchers.IO) {
+            require(jsonStr.toByteArray(Charsets.UTF_8).size <= MAX_IMPORT_BYTES) {
+                "导入文件不能超过 ${MAX_IMPORT_BYTES / 1024 / 1024}MB"
+            }
             val events = parseEventsFromJson(jsonStr)
-            val jsonObj = org.json.JSONObject(jsonStr)
-            val name = jsonObj.optString("name", "导入_${System.currentTimeMillis() % 100000}")
+            val jsonObj = JSONObject(jsonStr)
+            val name = jsonObj.optString("name", "导入_${System.currentTimeMillis() % 100000}").trim()
             val loopCount = jsonObj.optInt("loopCount", 1)
             val intervalMs = jsonObj.optLong("intervalMs", 1000L)
+            validateScript(name, events, loopCount, intervalMs)
             val eventsJson = eventsToJson(events)
             val entity = ScriptEntity(
                 name = name,
@@ -79,9 +84,58 @@ class ScriptRepository(private val scriptDao: ScriptDao) {
     }
 
     private fun parseEventsFromJson(jsonStr: String): List<ScriptEvent> {
-        val jsonObj = org.json.JSONObject(jsonStr)
-        val eventsArray = jsonObj.optJSONArray("events") ?: return emptyList()
+        val jsonObj = JSONObject(jsonStr)
+        val eventsArray = jsonObj.optJSONArray("events")
+            ?: throw IllegalArgumentException("缺少 events 数组")
+        require(eventsArray.length() in 1..MAX_EVENT_COUNT) {
+            "脚本操作数量必须在 1..$MAX_EVENT_COUNT 之间"
+        }
         return parseEvents(eventsArray.toString())
+    }
+
+    private fun validateScript(
+        name: String,
+        events: List<ScriptEvent>,
+        loopCount: Int,
+        intervalMs: Long
+    ) {
+        require(name.isNotBlank()) { "脚本名称不能为空" }
+        require(name.length <= MAX_NAME_LENGTH) { "脚本名称不能超过 $MAX_NAME_LENGTH 个字符" }
+        require(events.size in 1..MAX_EVENT_COUNT) {
+            "脚本操作数量必须在 1..$MAX_EVENT_COUNT 之间"
+        }
+        require(loopCount in 0..MAX_LOOP_COUNT) {
+            "循环次数必须在 0..$MAX_LOOP_COUNT 之间"
+        }
+        require(intervalMs in 0L..MAX_INTERVAL_MS) {
+            "循环间隔必须在 0..$MAX_INTERVAL_MS 毫秒之间"
+        }
+        events.forEachIndexed { index, event ->
+            require(event.xPercent.isFinite() && event.xPercent in 0f..1f) {
+                "第 ${index + 1} 个操作的 X 坐标无效"
+            }
+            require(event.yPercent.isFinite() && event.yPercent in 0f..1f) {
+                "第 ${index + 1} 个操作的 Y 坐标无效"
+            }
+            require(event.delayMs in 0L..MAX_EVENT_DELAY_MS) {
+                "第 ${index + 1} 个操作的延迟无效"
+            }
+            event.durationMs?.let {
+                require(it in 1L..MAX_ACTION_DURATION_MS) {
+                    "第 ${index + 1} 个操作的持续时间无效"
+                }
+            }
+            if (event.actionType == ActionType.SWIPE) {
+                val endX = event.endXPercent
+                val endY = event.endYPercent
+                require(endX != null && endX.isFinite() && endX in 0f..1f) {
+                    "第 ${index + 1} 个滑动操作的终点 X 坐标无效"
+                }
+                require(endY != null && endY.isFinite() && endY in 0f..1f) {
+                    "第 ${index + 1} 个滑动操作的终点 Y 坐标无效"
+                }
+            }
+        }
     }
 
     fun exportToJson(script: Script): String {
@@ -153,5 +207,16 @@ class ScriptRepository(private val scriptDao: ScriptDao) {
             )
         }
         return events
+    }
+
+    companion object {
+        const val MAX_IMPORT_BYTES = 2 * 1024 * 1024
+        const val MAX_EVENT_COUNT = 10_000
+        const val MAX_LOOP_COUNT = 1_000_000
+        const val MAX_INTERVAL_MS = 86_400_000L
+
+        private const val MAX_NAME_LENGTH = 100
+        private const val MAX_EVENT_DELAY_MS = 86_400_000L
+        private const val MAX_ACTION_DURATION_MS = 600_000L
     }
 }
