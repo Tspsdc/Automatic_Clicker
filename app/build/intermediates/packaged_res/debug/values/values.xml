@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FFF8FAFC</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="on_primary_container">#FF1E40AF</color>
+    <color name="on_surface">#FF0F172A</color>
+    <color name="primary">#FF3B82F6</color>
+    <color name="primary_container">#FFDBEAFE</color>
+    <color name="secondary">#FF64748B</color>
+    <color name="surface">#FFFFFFFF</color>
+    <string name="accessibility_service_description">AutoClicker 无障碍服务用于录制和回放触摸操作，不会收集任何个人信息。</string>
+    <string name="app_name">AutoClicker</string>
+    <string name="btn_grant_permission">授予权限</string>
+    <string name="btn_play">播放</string>
+    <string name="btn_record">录制</string>
+    <string name="btn_settings">设置</string>
+    <string name="btn_start_service">启动服务</string>
+    <string name="btn_stop">停止</string>
+    <string name="hint_infinite">0 = 无限循环</string>
+    <string name="label_interval">回放间隔 (毫秒)</string>
+    <string name="label_loop_count">循环次数</string>
+    <string name="notification_channel_desc">AutoClicker 前台服务通知</string>
+    <string name="notification_channel_name">AutoClicker 服务</string>
+    <string name="notification_service_running">AutoClicker 运行中</string>
+    <string name="notification_stop_service">停止服务</string>
+    <string name="permission_accessibility_desc">需要无障碍服务来执行自动点击和滑动手势。</string>
+    <string name="permission_accessibility_title">无障碍服务</string>
+    <string name="permission_overlay_desc">需要悬浮窗权限才能在桌面或其他应用上方显示控制面板。</string>
+    <string name="permission_overlay_title">悬浮窗权限</string>
+    <string name="permission_required">请先授予所需权限</string>
+    <string name="playback_completed">回放完成</string>
+    <string name="playback_started">开始回放</string>
+    <string name="recording_started">开始录制</string>
+    <string name="recording_stopped">录制停止</string>
+    <string name="script_deleted">脚本已删除</string>
+    <string name="script_save_hint">输入脚本名称</string>
+    <string name="script_saved">脚本已保存</string>
+    <string name="service_stopped">服务已停止</string>
+    <style name="Theme.AutoClicker" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+    </style>
+</resources>

@@ -1,0 +1,45 @@
+2026-05-25 02:38:55.864 [INFO] [main] [AutoClickService] 无障碍服务已连接
+2026-05-25 02:38:58.088 [DEBUG] [main] [MainActivity] 权限状态: 悬浮窗=true, 无障碍=true
+2026-05-25 02:38:58.100 [DEBUG] [main] [MainActivity] 权限状态: 悬浮窗=true, 无障碍=true
+2026-05-25 02:38:59.252 [INFO] [main] [MainActivity] 启动前台服务...
+2026-05-25 02:38:59.259 [INFO] [main] [MainActivity] 前台服务已发起启动
+2026-05-25 02:38:59.261 [DEBUG] [main] [MainActivity] 权限状态: 悬浮窗=true, 无障碍=true
+2026-05-25 02:38:59.268 [INFO] [main] [FloatWindowService] 前台服务创建中...
+2026-05-25 02:38:59.284 [INFO] [main] [FloatWindowService] 前台服务启动成功, Android SDK: 35
+2026-05-25 02:38:59.291 [DEBUG] [main] [FloatWindowView] 绑定录制按钮: enabled=true, clickable=true
+2026-05-25 02:38:59.292 [DEBUG] [main] [FloatWindowView] 绑定播放按钮: enabled=true, clickable=true
+2026-05-25 02:38:59.293 [DEBUG] [main] [FloatWindowView] 绑定停止按钮: enabled=true, clickable=true
+2026-05-25 02:38:59.294 [DEBUG] [main] [FloatWindowView] 绑定设置按钮: enabled=true, clickable=true
+2026-05-25 02:38:59.294 [INFO] [main] [FloatWindowView] 悬浮窗按钮绑定完成
+2026-05-25 02:38:59.309 [INFO] [main] [FloatWindowService] 悬浮窗已显示
+2026-05-25 02:39:08.810 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
+2026-05-25 02:39:08.812 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:08.813 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:09.547 [INFO] [main] [FloatWindowView] >>> 播放按钮被点击
+2026-05-25 02:39:09.549 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.PLAY
+2026-05-25 02:39:09.551 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.PLAY
+2026-05-25 02:39:10.025 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
+2026-05-25 02:39:10.026 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:10.028 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:10.531 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
+2026-05-25 02:39:10.532 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:10.534 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:10.909 [INFO] [main] [FloatWindowView] >>> 停止按钮被点击
+2026-05-25 02:39:10.912 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.STOP
+2026-05-25 02:39:10.914 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.STOP
+2026-05-25 02:39:13.097 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
+2026-05-25 02:39:13.101 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:13.104 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:20.649 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
+2026-05-25 02:39:20.653 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:20.657 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:21.140 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
+2026-05-25 02:39:21.141 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:21.143 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:21.954 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
+2026-05-25 02:39:21.955 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:21.957 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.RECORD
+2026-05-25 02:39:22.581 [INFO] [main] [FloatWindowView] >>> 播放按钮被点击
+2026-05-25 02:39:22.583 [INFO] [main] [FloatWindowService] >>> 发送广播: action=com.example.autoclicker.PLAY
+2026-05-25 02:39:22.585 [DEBUG] [main] [FloatWindowService] 广播已发送: action=com.example.autoclicker.PLAY
+2026-05-25 02:39:23.006 [INFO] [main] [FloatWindowView] >>> 录制按钮被点击
